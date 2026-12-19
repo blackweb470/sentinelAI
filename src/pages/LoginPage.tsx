@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { useApp } from '../services/store';
 import { btn, Field, inputCls, Notice } from '../components/ui';
+import { RoleAvatar } from '../components/RoleAvatar';
 import { PublicFooter, PublicHeader, PublicView } from './LandingPage';
 
 export const LoginPage: React.FC<{ onNavigate: (v: PublicView) => void }> = ({ onNavigate }) => {
@@ -122,9 +123,12 @@ export const LoginPage: React.FC<{ onNavigate: (v: PublicView) => void }> = ({ o
                   onClick={() => quickLogin(d.role)}
                   className="group flex w-full items-center justify-between py-2.5 text-left"
                 >
-                  <span>
-                    <span className="block text-sm text-zinc-200">{d.label}</span>
-                    <span className="block font-mono text-[11px] text-zinc-600">{d.hint}</span>
+                  <span className="flex items-center gap-3">
+                    <RoleAvatar role={d.role} size="sm" />
+                    <span>
+                      <span className="block text-sm text-zinc-200">{d.label}</span>
+                      <span className="block font-mono text-[11px] text-zinc-600">{d.hint}</span>
+                    </span>
                   </span>
                   <ArrowRight className="h-4 w-4 text-zinc-600 group-hover:text-zinc-300" strokeWidth={1.75} />
                 </button>

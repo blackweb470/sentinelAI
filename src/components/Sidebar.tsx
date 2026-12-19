@@ -17,6 +17,7 @@ import {
 import { PageId } from '../types';
 import { useApp } from '../services/store';
 import { BrandLogo } from './BrandLogo';
+import { RoleAvatar } from './RoleAvatar';
 
 interface NavItem {
   id: PageId;
@@ -56,14 +57,6 @@ export const Sidebar: React.FC<{
 
   const groups: NavItem['group'][] = ['Monitor', 'Respond', 'Manage'];
   const streaming = replay.running && !replay.paused;
-
-  const initials = (currentUser?.full_name ?? 'U')
-    .split(' ')
-    .filter((p) => /^[A-Za-z]/.test(p))
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase();
 
   return (
     <aside
@@ -177,9 +170,7 @@ export const Sidebar: React.FC<{
                 : 'text-zinc-300 hover:bg-zinc-800/40'
             }`}
           >
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-700/80 bg-zinc-900 text-[11px] font-semibold text-zinc-200">
-              {initials || 'U'}
-            </div>
+            <RoleAvatar role={currentUser.role} size="sm" />
             {!collapsed && (
               <div className="min-w-0 leading-tight">
                 <div className="truncate text-xs font-medium text-zinc-100">

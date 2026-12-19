@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Power } from 'lucide-react';
 import { useApp } from '../services/store';
+import { RoleAvatar } from '../components/RoleAvatar';
 import {
   btn,
   EmptyState,
@@ -33,14 +34,6 @@ export const ProfilePage: React.FC = () => {
   );
 
   if (!currentUser) return null;
-
-  const initials = currentUser.full_name
-    .split(' ')
-    .filter((p) => /^[A-Za-z]/.test(p))
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase();
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,9 +70,7 @@ export const ProfilePage: React.FC = () => {
       {/* Account header */}
       <section className="soc-card flex flex-wrap items-center justify-between gap-4 rounded-lg p-5">
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-sm font-semibold text-zinc-100">
-            {initials || 'U'}
-          </div>
+          <RoleAvatar role={currentUser.role} size="lg" />
           <div>
             <h2 className="text-base font-semibold text-zinc-50">{currentUser.full_name}</h2>
             <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
